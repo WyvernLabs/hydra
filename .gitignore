@@ -2,3 +2,7 @@
 .idea/shelf/
 *.iml.bak
 /dist/
+
+# Release-Pakete nicht ins Repo (Changelog.md bleibt versioniert)
+/Release/*.tar.gz
+/Release/*.zip

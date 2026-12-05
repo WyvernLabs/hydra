@@ -1,6 +1,22 @@
 {
     "releases": [
         {
+            "version": "1.11.1",
+            "build": 66,
+            "date": "2026-12-05",
+            "title": {
+                "de": "Richtige Versionsnummer bei Wings",
+                "en": "Correct version number for Wings"
+            },
+            "changes": [
+                {
+                    "type": "fixed",
+                    "de": "Wings meldete seit Version 1.8.0 noch „1.7.0“. Wings und Panel zeigen jetzt dieselbe Versionsnummer, dafür muss die Node aktualisiert werden.",
+                    "en": "Since version 1.8.0, Wings still reported \"1.7.0\". Wings and the panel now show the same version number; the node needs to be updated for this."
+                }
+            ]
+        },
+        {
             "version": "1.11.0",
             "build": 65,
             "date": "2026-11-22",

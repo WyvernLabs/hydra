@@ -1,0 +1,31 @@
+# Hydra Webpanel
+
+Projektgedächtnis für Claude Code. Alles, was hier steht, liest Claude bei jedem Chat in diesem Projekt.
+
+## Worum geht es?
+- Hydra: eigener Fork des Pterodactyl-Gamepanels (Basis: Panel v1.15.1, Wings v1.13.4, Tags `upstream-*`)
+  mit vielen Addons (Mod-/Plugin-Manager, Modpack-Installer, Designer, Statusseite, Discord-Bot …).
+- GitHub: https://github.com/WyvernLabs/hydra (Branch `main`).
+
+## Technik
+- `panel/`: Laravel (PHP ≥ 8.2) + React/TypeScript/Tailwind (webpack, yarn).
+- `wings/`: Go (Daemon für die Nodes).
+- `installer/`: `panel-install.sh`, `wings-install.sh` (Debian/Ubuntu, bauen aus dem Quellordner).
+- Frontend bauen: `cd panel && NODE_ENV=production ./node_modules/.bin/webpack --mode production`
+- Wings bauen: `cd wings && make build VERSION=…`
+- Git auf WyvernLab: Repo-Ordner gehört dem Panel-Benutzer → immer `git -c safe.directory='*' …`
+  (die globale Git-Config unter /var/lib/wyverndesk-lab nicht ändern).
+
+## Versionierung (Stellen, die bei jeder Version gleichzeitig angepasst werden)
+- `panel/config/app.php`: `'version'` und `'build'` (Build = `git rev-list --count HEAD` des Release-Commits).
+- `panel/resources/hydra/changelog.json`: neuer Eintrag oben (de/en, Typen new/improved/fixed/removed/security);
+  muss zu app.php passen (NewsTest prüft das). Wird im Panel unter „Neuigkeiten“ angezeigt.
+- `wings/system/const.go`: `var Version` – soll der Panel-Version entsprechen.
+- `Release/Changelog.md`: gleicher Inhalt auf Deutsch mit Präfixen (new→NEW, improved→OPTIMIZED,
+  fixed/security→FIXED, removed→REMOVED). Bestehende Einträge nie ändern.
+- Release-Paket: `git archive --format=tar.gz --prefix=hydra/ -o Release/HydraPanel-X.Y.Z.tar.gz <commit>`
+  (Format, das der Installer/README erwartet; Pakete sind per .gitignore vom Repo ausgeschlossen).
+- Commit-Nachricht bisher: `Hydra X.Y.Z (Build N): Titel`.
+
+## Regeln
+- Antworten und Kommentare auf Deutsch.

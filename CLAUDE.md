@@ -7,6 +7,12 @@ Projektgedächtnis für Claude Code. Alles, was hier steht, liest Claude bei jed
   mit vielen Addons (Mod-/Plugin-Manager, Modpack-Installer, Designer, Statusseite, Discord-Bot …).
 - GitHub: https://github.com/WyvernLabs/hydra (Branch `main`).
 
+## Verbundenes Projekt: Amphithere (Nachfolger)
+- Pfad: `/srv/wyverndesk/projects/Amphithere`, Plan unter `docs/PLAN.md`.
+- Kompletter Neubau in Rust, damit das Panel unabhängig von Pterodactyl und PHP wird. Hydra läuft bis zur Ablösung weiter.
+- Hydra dient dort nur als Funktionsliste und Testquelle (Eggs), es wird kein Code übernommen.
+- Hivemind: „Amphithere löst Hydra ab (Projektverbindung)“.
+
 ## Technik
 - `panel/`: Laravel (PHP ≥ 8.2) + React/TypeScript/Tailwind (webpack, yarn).
 - `wings/`: Go (Daemon für die Nodes).

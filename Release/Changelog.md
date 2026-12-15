@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.12.0
+- [ NEW ] Dateimanager: Umschalter zwischen IDE-Ansicht und Listenansicht (wird pro Browser gemerkt)
+- [ NEW ] Listenansicht: Ordner und Dateien in einer Tabelle wie im klassischen Dateibrowser, geöffnete Dateien im Editor über die volle Breite
+- [ NEW ] Listenansicht: mehrere Ordner und Dateien mit STRG/⌘-Klick, Shift-Klick oder Checkboxen auswählen und gemeinsam ausschneiden, verschieben, packen oder löschen
+
 ## Version 1.11.1
 - [ FIXED ] Wings meldete seit Version 1.8.0 noch „1.7.0“. Wings und Panel zeigen jetzt dieselbe Versionsnummer, dafür muss die Node aktualisiert werden.
 

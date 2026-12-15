@@ -14,6 +14,29 @@ return [
         'editor' => 'Editor',
     ],
 
+    'view' => [
+        'label' => 'View',
+        'ide' => 'IDE view',
+        'list' => 'List view',
+        'back' => 'Back to the list',
+    ],
+
+    'table' => [
+        'filter' => 'Filter files and folders…',
+        'name' => 'Name',
+        'size' => 'Size',
+        'modified' => 'Modified',
+        'select_all' => 'Select all',
+        'clear' => 'Clear selection',
+        'cut' => 'Cut',
+        'empty' => 'This folder is empty.',
+        'no_match' => 'Nothing matches the filter.',
+        'count_one' => '1 item',
+        'count_other' => ':count items',
+        'selected_one' => '1 selected',
+        'selected_other' => ':count selected',
+    ],
+
     'tree' => [
         'root' => 'Server',
         'expand' => 'Expand',

@@ -5,7 +5,9 @@ import classNames from 'classnames';
 import {
     Archive,
     ArchiveRestore,
+    ArrowLeft,
     ClipboardPaste,
+    Columns3,
     Copy,
     Download,
     ExternalLink,
@@ -14,6 +16,7 @@ import {
     FolderUp,
     KeyRound,
     Link2,
+    List,
     Pencil,
     RefreshCw,
     Scissors,
@@ -62,6 +65,7 @@ import useUploads, {
 import { FILES_REFRESH_EVENT } from '@/components/server/files/ide/events';
 import FolderTree from '@/components/server/files/ide/FolderTree';
 import FileList from '@/components/server/files/ide/FileList';
+import FileTable from '@/components/server/files/ide/FileTable';
 import EditorArea from '@/components/server/files/ide/EditorArea';
 import ContextMenu, { MenuItem } from '@/components/server/files/ide/ContextMenu';
 import TrashDialog from '@/components/server/files/ide/TrashDialog';
@@ -83,6 +87,21 @@ const readWidths = (): [number, number] => {
     }
 
     return [240, 300];
+};
+
+// Hydra: Ansicht des Dateimanagers, pro Browser gemerkt. "ide" zeigt Ordnerbaum,
+// Dateiliste und Editor nebeneinander, "list" eine Tabelle wie der klassische
+// Dateibrowser; geöffnete Dateien erscheinen dort im Editor über die volle Breite.
+type FileView = 'ide' | 'list';
+
+const VIEW_KEY = 'hydra:files:view';
+
+const readView = (): FileView => {
+    try {
+        return localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'ide';
+    } catch {
+        return 'ide';
+    }
 };
 
 type DialogState =
@@ -200,6 +219,7 @@ export default () => {
     const [trashCount, setTrashCount] = useState(0);
     const [widths, setWidths] = useState(readWidths);
     const [pane, setPane] = useState<'tree' | 'list' | 'editor'>('list');
+    const [view, setView] = useState<FileView>(readView);
     const [initialized, setInitialized] = useState(false);
     const listingsRef = useRef(listings);
     listingsRef.current = listings;
@@ -733,6 +753,18 @@ export default () => {
 
     // ---- render -------------------------------------------------------------
 
+    const changeView = (next: FileView) => {
+        setView(next);
+        // In der Listenansicht zuerst die Tabelle zeigen, nicht den Editor.
+        if (next === 'list') setPane('list');
+        try {
+            localStorage.setItem(VIEW_KEY, next);
+        } catch {
+            // Speicher nicht verfügbar (privater Modus): nur für diese Sitzung merken.
+        }
+    };
+    const listEditing = view === 'list' && pane === 'editor' && tabs.length > 0;
+
     const crumbs = ancestors(directory);
     const writableHere = canWriteIn(directory);
     const closingTab = dialog?.type === 'unsaved' ? tabs.find((tab) => tab.id === dialog.id) : undefined;
@@ -823,8 +855,42 @@ export default () => {
                         />
                     )}
                     <ToolbarButton icon={RefreshCw} label={t('actions.refresh')} onClick={refreshAll} />
+                    <div
+                        role={'group'}
+                        aria-label={t('view.label')}
+                        className={'flex overflow-hidden rounded border border-gray-600'}
+                    >
+                        {(
+                            [
+                                ['ide', Columns3],
+                                ['list', List],
+                            ] as const
+                        ).map(([key, Icon]) => (
+                            <button
+                                key={key}
+                                type={'button'}
+                                onClick={() => changeView(key)}
+                                aria-pressed={view === key}
+                                title={t(`view.${key}`)}
+                                className={classNames(
+                                    'flex items-center gap-1.5 px-2.5 py-1.5 text-xs',
+                                    view === key
+                                        ? 'bg-primary-500/20 text-primary-100'
+                                        : 'text-gray-300 hover:bg-gray-700'
+                                )}
+                            >
+                                <Icon className={'h-4 w-4'} />
+                                <span className={'hidden xl:inline'}>{t(`view.${key}`)}</span>
+                            </button>
+                        ))}
+                    </div>
                 </div>
-                <div className={'mb-2 flex gap-1 rounded-lg bg-gray-800 p-1 md:hidden'}>
+                <div
+                    className={classNames(
+                        'mb-2 flex gap-1 rounded-lg bg-gray-800 p-1 md:hidden',
+                        view === 'list' && '!hidden'
+                    )}
+                >
                     {(['tree', 'list', 'editor'] as const).map((key) => (
                         <button
                             key={key}
@@ -857,34 +923,60 @@ export default () => {
                         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') event.preventDefault();
                     }}
                 >
-                    <div
-                        style={{ width: widths[0] }}
-                        className={classNames(
-                            'shrink-0 overflow-auto max-md:!w-full',
-                            pane !== 'tree' && 'max-md:hidden'
-                        )}
-                        onContextMenu={(event) => showMenu(event, { type: 'background', path: '/' })}
-                    >
-                        <FolderTree />
-                    </div>
-                    <Resizer
-                        onResize={(delta) => setWidths(([a, b]) => [Math.max(160, Math.min(520, a + delta)), b])}
-                    />
-                    <div
-                        style={{ width: widths[1] }}
-                        className={classNames(
-                            'shrink-0 overflow-hidden max-md:!w-full',
-                            pane !== 'list' && 'max-md:hidden'
-                        )}
-                    >
-                        <FileList />
-                    </div>
-                    <Resizer
-                        onResize={(delta) => setWidths(([a, b]) => [a, Math.max(200, Math.min(640, b + delta))])}
-                    />
-                    <div className={classNames('min-w-0 flex-1', pane !== 'editor' && 'max-md:hidden')}>
-                        <EditorArea />
-                    </div>
+                    {view === 'list' ? (
+                        listEditing ? (
+                            <div className={'flex min-w-0 flex-1 flex-col'}>
+                                <button
+                                    type={'button'}
+                                    onClick={() => setPane('list')}
+                                    className={
+                                        'flex items-center gap-1.5 border-b border-gray-700 px-3 py-1.5 text-left text-xs text-gray-300 hover:bg-gray-700/60 hover:text-gray-50'
+                                    }
+                                >
+                                    <ArrowLeft className={'h-3.5 w-3.5'} />
+                                    {t('view.back')}
+                                </button>
+                                <div className={'min-h-0 flex-1'}>
+                                    <EditorArea />
+                                </div>
+                            </div>
+                        ) : (
+                            <div className={'min-w-0 flex-1'}>
+                                <FileTable />
+                            </div>
+                        )
+                    ) : (
+                        <>
+                        <div
+                            style={{ width: widths[0] }}
+                            className={classNames(
+                                'shrink-0 overflow-auto max-md:!w-full',
+                                pane !== 'tree' && 'max-md:hidden'
+                            )}
+                            onContextMenu={(event) => showMenu(event, { type: 'background', path: '/' })}
+                        >
+                            <FolderTree />
+                        </div>
+                        <Resizer
+                            onResize={(delta) => setWidths(([a, b]) => [Math.max(160, Math.min(520, a + delta)), b])}
+                        />
+                        <div
+                            style={{ width: widths[1] }}
+                            className={classNames(
+                                'shrink-0 overflow-hidden max-md:!w-full',
+                                pane !== 'list' && 'max-md:hidden'
+                            )}
+                        >
+                            <FileList />
+                        </div>
+                        <Resizer
+                            onResize={(delta) => setWidths(([a, b]) => [a, Math.max(200, Math.min(640, b + delta))])}
+                        />
+                        <div className={classNames('min-w-0 flex-1', pane !== 'editor' && 'max-md:hidden')}>
+                            <EditorArea />
+                        </div>
+                        </>
+                    )}
                 </div>
 
                 <input

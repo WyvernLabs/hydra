@@ -1,3 +1,3 @@
 package system
 
-var Version = "1.11.1"
+var Version = "1.12.0"

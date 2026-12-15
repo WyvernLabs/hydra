@@ -14,6 +14,29 @@ return [
         'editor' => 'Editor',
     ],
 
+    'view' => [
+        'label' => 'Ansicht',
+        'ide' => 'IDE-Ansicht',
+        'list' => 'Listenansicht',
+        'back' => 'Zurück zur Liste',
+    ],
+
+    'table' => [
+        'filter' => 'Dateien und Ordner filtern …',
+        'name' => 'Name',
+        'size' => 'Größe',
+        'modified' => 'Geändert',
+        'select_all' => 'Alle auswählen',
+        'clear' => 'Auswahl aufheben',
+        'cut' => 'Ausschneiden',
+        'empty' => 'Dieser Ordner ist leer.',
+        'no_match' => 'Kein Eintrag passt zum Filter.',
+        'count_one' => '1 Eintrag',
+        'count_other' => ':count Einträge',
+        'selected_one' => '1 ausgewählt',
+        'selected_other' => ':count ausgewählt',
+    ],
+
     'tree' => [
         'root' => 'Server',
         'expand' => 'Aufklappen',

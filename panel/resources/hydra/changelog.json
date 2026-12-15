@@ -1,6 +1,27 @@
 {
     "releases": [
         {
+            "version": "1.12.0",
+            "build": 67,
+            "date": "2026-12-15",
+            "title": {
+                "de": "Listenansicht im Dateimanager",
+                "en": "List view in the file manager"
+            },
+            "changes": [
+                {
+                    "type": "new",
+                    "de": "Dateimanager: Oben rechts lässt sich zwischen IDE-Ansicht und Listenansicht umschalten. Die Listenansicht zeigt Ordner und Dateien in einer Tabelle wie der klassische Dateibrowser, geöffnete Dateien erscheinen im Editor über die volle Breite. Die Wahl wird pro Browser gemerkt.",
+                    "en": "File manager: switch between the IDE view and a list view at the top right. The list view shows folders and files in a table like the classic file browser, opened files appear in a full-width editor. The choice is remembered per browser."
+                },
+                {
+                    "type": "new",
+                    "de": "Listenansicht: Mehrere Ordner und Dateien mit STRG/⌘-Klick, Shift-Klick oder Checkboxen auswählen und gemeinsam ausschneiden, verschieben, packen oder löschen. Einträge lassen sich auf Ordner ziehen.",
+                    "en": "List view: select several folders and files with Ctrl/⌘-click, Shift-click or checkboxes and cut, move, archive or delete them together. Entries can be dragged onto folders."
+                }
+            ]
+        },
+        {
             "version": "1.11.1",
             "build": 66,
             "date": "2026-12-05",

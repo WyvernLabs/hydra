@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 1.12.2
+- [ FIXED ] Datenbank einrichten: Brach ab („Access denied for user 'hydra'@'localhost'“), wenn Panel und Node auf demselben Server laufen. Die Node nutzt jetzt den eigenen Datenbank-Benutzer „hydra_node“
+
 ## Version 1.12.1
 - [ FIXED ] Dateimanager: Bei vollem Speicherplatz erscheint beim Hochladen eine deutsche Meldung mit Hinweis auf den Papierkorb, dessen Dateien weiter mitzählen
 - [ FIXED ] Dateimanager: Zu große Dateien werden mit einer übersetzten Meldung abgelehnt

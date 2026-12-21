@@ -1,6 +1,22 @@
 {
     "releases": [
         {
+            "version": "1.12.2",
+            "build": 69,
+            "date": "2026-12-21",
+            "title": {
+                "de": "Datenbank-Host auf dem Panel-Server",
+                "en": "Database host on the panel server"
+            },
+            "changes": [
+                {
+                    "type": "fixed",
+                    "de": "Nodes > Datenbank einrichten: Läuft die Node auf demselben Server wie das Panel, brach die Einrichtung mit „Access denied for user 'hydra'@'localhost'“ ab, weil der Benutzer des Panels gleich hieß. Die Node bekommt jetzt den eigenen Benutzer „hydra_node“. Bereits eingerichtete Datenbank-Hosts laufen unverändert weiter.",
+                    "en": "Nodes > Set up database: when the node runs on the same server as the panel, the setup failed with \"Access denied for user 'hydra'@'localhost'\" because the database user of the panel had the same name. The node now gets its own user \"hydra_node\". Database hosts that are already set up keep working."
+                }
+            ]
+        },
+        {
             "version": "1.12.1",
             "build": 68,
             "date": "2026-12-21",

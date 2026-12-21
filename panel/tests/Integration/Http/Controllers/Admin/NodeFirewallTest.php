@@ -152,7 +152,7 @@ class NodeFirewallTest extends HttpTestCase
         $this->mock(DaemonFirewallRepository::class, function (MockInterface $mock) {
             $mock->allows('setNode')->andReturnSelf();
             $mock->expects('setupDatabase')->withArgs(function (array $data) {
-                return $data['username'] === 'hydra'
+                return $data['username'] === 'hydra_node'
                     && strlen($data['password']) === 40
                     && $data['port'] === 3307
                     && in_array('198.51.100.5', $data['sources'], true)
@@ -198,7 +198,7 @@ class NodeFirewallTest extends HttpTestCase
 
         // The connection test of the panel is not part of this test.
         $this->mock(HostCreationService::class, function (MockInterface $mock) use ($node) {
-            $mock->expects('handle')->withArgs(fn (array $data) => $data['node_id'] === $node->id && $data['username'] === 'hydra' && $data['port'] === 3306)
+            $mock->expects('handle')->withArgs(fn (array $data) => $data['node_id'] === $node->id && $data['username'] === 'hydra_node' && $data['port'] === 3306)
                 ->andReturnUsing(fn (array $data) => DatabaseHost::query()->create(array_merge($data, ['password' => encrypt($data['password'])])));
         });
 

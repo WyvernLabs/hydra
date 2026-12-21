@@ -26,7 +26,14 @@ class NodeDatabaseService
     /** Addresses allowed in addition to the nodes, usually the panel. */
     public const SETTING_SOURCES = 'settings::hydra:database:sources';
 
-    public const USERNAME = 'hydra';
+    /**
+     * Benutzer, mit dem das Panel die Datenbanken auf der Node verwaltet. Nicht "hydra":
+     * Läuft die Node auf dem Panel-Server, gibt es dort schon 'hydra'@'127.0.0.1' für das
+     * Panel selbst. MariaDB bevorzugt diesen genaueren Eintrag vor 'hydra'@'%', sodass die
+     * Anmeldung mit dem neuen Passwort scheitert. Bereits eingerichtete Hosts behalten ihren
+     * gespeicherten Benutzer, bis die Einrichtung erneut läuft.
+     */
+    public const USERNAME = 'hydra_node';
 
     private const PENDING = 'hydra:database-setup:';
 

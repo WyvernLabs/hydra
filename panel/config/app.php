@@ -11,9 +11,9 @@ return [
     | is the running number of the release commit (git rev-list --count HEAD).
     */
 
-    'version' => '1.12.1',
+    'version' => '1.12.2',
 
-    'build' => 68,
+    'build' => 69,
 
     /*
     |--------------------------------------------------------------------------

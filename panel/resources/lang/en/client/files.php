@@ -76,6 +76,13 @@ return [
         'refresh' => 'Refresh',
     ],
 
+    'errors' => [
+        'disk_full' => 'The disk of this server is full. Delete files to free up space.',
+        'disk_full_trash_one' => 'The disk of this server is full. 1 item in the trash still counts against it – empty the trash to free up space.',
+        'disk_full_trash_other' => 'The disk of this server is full. :count items in the trash still count against it – empty the trash to free up space.',
+        'too_large' => ':name is larger than the maximum upload size of :size MB.',
+    ],
+
     'upload' => [
         'items_one' => '1 file',
         'items_other' => ':count files',

@@ -1,6 +1,37 @@
 {
     "releases": [
         {
+            "version": "1.12.1",
+            "build": 68,
+            "date": "2026-12-21",
+            "title": {
+                "de": "Verständliche Meldung bei vollem Speicher",
+                "en": "Clear message when the disk is full"
+            },
+            "changes": [
+                {
+                    "type": "fixed",
+                    "de": "Dateimanager: Ist der Speicherplatz eines Servers voll, erscheint beim Hochladen jetzt eine deutsche Meldung statt der englischen von Wings. Liegen noch Dateien im Papierkorb, weist sie darauf hin, dass diese weiter mitzählen und der Papierkorb geleert werden muss.",
+                    "en": "File manager: when the disk of a server is full, uploads now show a translated message. If files are still in the trash, it points out that they count against the disk and the trash has to be emptied."
+                },
+                {
+                    "type": "fixed",
+                    "de": "Dateimanager: Zu große Dateien werden mit einer übersetzten Meldung abgelehnt.",
+                    "en": "File manager: files that are too large are rejected with a translated message."
+                },
+                {
+                    "type": "improved",
+                    "de": "Uploads: Scheitert ein Teil eines großen Uploads, werden die übrigen Teile sofort abgebrochen, statt im Hintergrund weiterzulaufen.",
+                    "en": "Uploads: if part of a large upload fails, the remaining parts are stopped right away instead of continuing in the background."
+                },
+                {
+                    "type": "fixed",
+                    "de": "Transferliste: Fertige und fehlgeschlagene Uploads zeigen nicht mehr „Wird hochgeladen“ an.",
+                    "en": "Transfer list: finished and failed uploads no longer say \"Uploading\"."
+                }
+            ]
+        },
+        {
             "version": "1.12.0",
             "build": 67,
             "date": "2026-12-15",

@@ -174,6 +174,9 @@ export default () => {
             finishTransfer({ id });
         } catch (error) {
             if (axios.isCancel(error)) return;
+            // Hydra: die übrigen Stapel nicht weiter hochladen, wenn einer gescheitert ist
+            // (z. B. Speicher voll) – sonst läuft der Upload im Hintergrund weiter.
+            controller.abort();
             finishTransfer({ id, failed: true });
             throw error;
         }

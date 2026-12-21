@@ -230,7 +230,21 @@ export default () => {
 
     const flashError = (error: unknown) => {
         console.error(error);
-        addError({ key: 'files', message: httpErrorToHuman(error) });
+        addError({ key: 'files', message: fileErrorToHuman(error) });
+    };
+
+    // Hydra: bekannte Meldungen von Wings übersetzen. Ist der Speicher voll, scheitert
+    // jeder Upload; solange Dateien im Papierkorb liegen, zählen sie weiter mit, deshalb
+    // gibt es dann einen Hinweis darauf.
+    const fileErrorToHuman = (error: unknown): string => {
+        const message = httpErrorToHuman(error);
+        if (/not enough disk space/i.test(message)) {
+            return trashCount > 0 ? t('errors.disk_full_trash', { count: trashCount }) : t('errors.disk_full');
+        }
+        const tooLarge = message.match(/^File (.+) is larger than the maximum file upload size of (\d+) MB\.$/);
+        if (tooLarge) return t('errors.too_large', { name: tooLarge[1], size: tooLarge[2] });
+
+        return message;
     };
 
     const canWriteIn = useCallback((path: string) => isPathAllowed(allowedPaths, path), [allowedPaths]);

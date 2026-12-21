@@ -21,6 +21,15 @@ Projektgedächtnis für Claude Code. Alles, was hier steht, liest Claude bei jed
 - Wings bauen: `cd wings && make build VERSION=…`
 - Git auf WyvernLab: Repo-Ordner gehört dem Panel-Benutzer → immer `git -c safe.directory='*' …`
   (die globale Git-Config unter /var/lib/wyverndesk-lab nicht ändern).
+- Push zu GitHub per Deploy-Key (Schreibrecht): Key in `.git/deploy/id_ed25519`, eingerichtet über
+  `core.sshCommand` in der Repo-Config, Remote `git@github.com:WyvernLabs/hydra.git`.
+  Pfade in `-o UserKnownHostsFile=…` müssen wegen des Leerzeichens in doppelten Anführungszeichen stehen.
+
+## Entwicklungsserver (31.56.45.75, Debian 13)
+- Panel https://panel.wyvernlabs.porn und Node node.wyvernlabs.porn (Wings 8080, SFTP 2022) auf **einem** Server.
+  Quelle `/root/hydra` (aus `git archive` hochgeladen), Updates mit `hydra-panel update` / `hydra-node update`.
+- Installer nie aus einer Shell mit `umask 077` starten: Sonst sind `public/assets` für Caddy nicht lesbar und das
+  Panel bleibt leer (Bundle kommt als text/html). Nach dem Installieren immer im Browser prüfen, nicht nur per HTTP-Status.
 
 ## Versionierung (Stellen, die bei jeder Version gleichzeitig angepasst werden)
 - `panel/config/app.php`: `'version'` und `'build'` (Build = `git rev-list --count HEAD` des Release-Commits).

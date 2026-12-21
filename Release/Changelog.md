@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 1.12.1
+- [ FIXED ] Dateimanager: Bei vollem Speicherplatz erscheint beim Hochladen eine deutsche Meldung mit Hinweis auf den Papierkorb, dessen Dateien weiter mitzählen
+- [ FIXED ] Dateimanager: Zu große Dateien werden mit einer übersetzten Meldung abgelehnt
+- [ FIXED ] Transferliste: Fertige und fehlgeschlagene Uploads zeigen nicht mehr „Wird hochgeladen“ an
+- [ OPTIMIZED ] Uploads: Scheitert ein Teil eines großen Uploads, werden die übrigen Teile sofort abgebrochen
+
 ## Version 1.12.0
 - [ NEW ] Dateimanager: Umschalter zwischen IDE-Ansicht und Listenansicht (wird pro Browser gemerkt)
 - [ NEW ] Listenansicht: Ordner und Dateien in einer Tabelle wie im klassischen Dateibrowser, geöffnete Dateien im Editor über die volle Breite

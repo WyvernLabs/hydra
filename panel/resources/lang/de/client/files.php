@@ -76,6 +76,13 @@ return [
         'refresh' => 'Aktualisieren',
     ],
 
+    'errors' => [
+        'disk_full' => 'Der Speicherplatz dieses Servers ist voll. Lösche Dateien, um Platz zu schaffen.',
+        'disk_full_trash_one' => 'Der Speicherplatz dieses Servers ist voll. Im Papierkorb liegt noch 1 Element, das weiter mitzählt – leere den Papierkorb, um Platz zu schaffen.',
+        'disk_full_trash_other' => 'Der Speicherplatz dieses Servers ist voll. Im Papierkorb liegen noch :count Elemente, die weiter mitzählen – leere den Papierkorb, um Platz zu schaffen.',
+        'too_large' => ':name ist größer als die erlaubte Upload-Größe von :size MB.',
+    ],
+
     'upload' => [
         'items_one' => '1 Datei',
         'items_other' => ':count Dateien',

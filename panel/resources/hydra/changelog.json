@@ -1,6 +1,22 @@
 {
     "releases": [
         {
+            "version": "1.12.3",
+            "build": 70,
+            "date": "2026-12-21",
+            "title": {
+                "de": "Serverliste und Benutzerliste mit MariaDB im strikten Modus",
+                "en": "Server list and user list with MariaDB in strict mode"
+            },
+            "changes": [
+                {
+                    "type": "fixed",
+                    "de": "Steht in der .env „DB_CONNECTION=mariadb“ oder „DB_STRICT_MODE=true“, brachen die Serverliste auf der Startseite und Admin > Users mit einem Fehler ab (MariaDB-Fehler 1055, ONLY_FULL_GROUP_BY). Das Panel setzt den SQL-Modus jetzt immer selbst und lässt diese Regel weg.",
+                    "en": "With \"DB_CONNECTION=mariadb\" or \"DB_STRICT_MODE=true\" in the .env, the server list on the dashboard and Admin > Users failed (MariaDB error 1055, ONLY_FULL_GROUP_BY). The panel now always sets the SQL mode itself and leaves this rule out."
+                }
+            ]
+        },
+        {
             "version": "1.12.2",
             "build": 69,
             "date": "2026-12-21",

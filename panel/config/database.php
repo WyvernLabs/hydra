@@ -3,6 +3,15 @@
 use Illuminate\Support\Str;
 use Pterodactyl\Helpers\Time;
 
+// Hydra: SQL-Modus der Panel-Verbindung, immer ohne ONLY_FULL_GROUP_BY. Das Panel nutzt
+// Abfragen wie "SELECT servers.* … GROUP BY servers.id", die MariaDB in diesem Modus
+// ablehnt (anders als MySQL erkennt MariaDB nicht, dass die Spalten am Primärschlüssel
+// hängen). Ohne feste Liste würde DB_CONNECTION=mariadb oder DB_STRICT_MODE=true den
+// Modus einschalten und Dashboard und Benutzerliste mit Fehler 1055 abbrechen.
+$hydraSqlModes = filter_var(env('DB_STRICT_MODE', false), FILTER_VALIDATE_BOOLEAN)
+    ? ['STRICT_TRANS_TABLES', 'NO_ZERO_IN_DATE', 'NO_ZERO_DATE', 'ERROR_FOR_DIVISION_BY_ZERO', 'NO_ENGINE_SUBSTITUTION']
+    : ['NO_ENGINE_SUBSTITUTION'];
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -49,6 +58,7 @@ return [
             'prefix' => env('DB_PREFIX', ''),
             'prefix_indexes' => true,
             'strict' => env('DB_STRICT_MODE', false), // TODO: true by default
+            'modes' => $hydraSqlModes,
             'engine' => null,
             'timezone' => env('DB_TIMEZONE', Time::getMySQLTimezoneOffset(env('APP_TIMEZONE', 'UTC'))),
             'sslmode' => env('DB_SSLMODE', 'prefer'),
@@ -73,7 +83,8 @@ return [
             'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
             'prefix' => env('DB_PREFIX', ''),
             'prefix_indexes' => true,
-            'strict' => env('DB_STRICT_MODE', true),
+            'strict' => env('DB_STRICT_MODE', false),
+            'modes' => $hydraSqlModes,
             'engine' => null,
             'timezone' => env('DB_TIMEZONE', Time::getMySQLTimezoneOffset(env('APP_TIMEZONE', 'UTC'))),
             'sslmode' => env('DB_SSLMODE', 'prefer'),

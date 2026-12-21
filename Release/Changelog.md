@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 1.12.3
+- [ FIXED ] Startseite und Admin > Users brachen mit einem Fehler ab, wenn in der .env „DB_CONNECTION=mariadb“ oder „DB_STRICT_MODE=true“ stand. Das Panel setzt den SQL-Modus jetzt immer selbst
+
 ## Version 1.12.2
 - [ FIXED ] Datenbank einrichten: Brach ab („Access denied for user 'hydra'@'localhost'“), wenn Panel und Node auf demselben Server laufen. Die Node nutzt jetzt den eigenen Datenbank-Benutzer „hydra_node“
 
